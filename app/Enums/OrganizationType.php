@@ -54,4 +54,17 @@ enum OrganizationType: string
             self::cases()
         );
     }
+
+    public static function fromLabelOrValue(string $value): ?self
+    {
+        $value = trim($value);
+
+        foreach (self::cases() as $case) {
+            if ($case->value === $value || $case->label() === $value) {
+                return $case;
+            }
+        }
+
+        return null;
+    }
 }

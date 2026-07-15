@@ -9,9 +9,15 @@
     x-data="{
         toasts: @js($flashToasts),
         remove(id) { this.toasts = this.toasts.filter(t => t.id !== id) },
+        push(type, message) {
+            const id = Math.random().toString(36).slice(2);
+            this.toasts.push({ type, message, id });
+            setTimeout(() => this.remove(id), 5000);
+        },
     }"
     x-init="toasts = toasts.map(t => ({ ...t, id: Math.random().toString(36).slice(2) }));
         toasts.forEach(t => setTimeout(() => remove(t.id), 5000))"
+    x-on:toast.window="push($event.detail.type, $event.detail.message)"
     class="pointer-events-none fixed inset-x-0 top-4 z-50 flex flex-col items-center gap-2 px-4 sm:items-end sm:inset-x-auto sm:end-4"
 >
     <template x-for="toast in toasts" :key="toast.id">

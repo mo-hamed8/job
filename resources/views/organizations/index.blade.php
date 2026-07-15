@@ -7,12 +7,20 @@
             <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">إدارة الجهات التي ترغب بالتقديم عليها.</p>
         </div>
 
-        <a href="{{ route('organizations.create') }}">
-            <x-primary-button type="button">
-                <x-heroicon-o-plus class="h-4 w-4" />
-                إضافة جهة جديدة
-            </x-primary-button>
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('organizations.import') }}">
+                <x-secondary-button type="button">
+                    <x-heroicon-o-arrow-up-tray class="h-4 w-4" />
+                    استيراد الجهات
+                </x-secondary-button>
+            </a>
+            <a href="{{ route('organizations.create') }}">
+                <x-primary-button type="button">
+                    <x-heroicon-o-plus class="h-4 w-4" />
+                    إضافة جهة جديدة
+                </x-primary-button>
+            </a>
+        </div>
     </div>
 
     <form
