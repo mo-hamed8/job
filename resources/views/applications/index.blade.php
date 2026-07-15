@@ -119,13 +119,13 @@
                             <td class="px-5 py-3.5">
                                 <div class="flex items-center justify-end gap-1">
                                     <a href="{{ route('applications.show', $application) }}" title="عرض" class="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">
-                                        <x-heroicon-o-eye class="h-4.5 w-4.5" />
+                                        <x-heroicon-o-eye class="w-4 h-4" />
                                     </a>
                                     <a href="{{ route('applications.edit', $application) }}" title="تعديل" class="rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600 dark:hover:bg-zinc-800 dark:hover:text-zinc-200">
-                                        <x-heroicon-o-pencil-square class="h-4.5 w-4.5" />
+                                        <x-heroicon-o-pencil-square class="w-4 h-4" />
                                     </a>
                                     <button type="button" x-data x-on:click="$dispatch('open-modal', 'delete-application-{{ $application->id }}')" title="حذف" class="rounded-lg p-2 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400">
-                                        <x-heroicon-o-trash class="h-4.5 w-4.5" />
+                                        <x-heroicon-o-trash class="w-4 h-4" />
                                     </button>
                                 </div>
                             </td>

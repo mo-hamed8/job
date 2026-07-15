@@ -103,7 +103,7 @@
                 <h3 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">عن الجهة</h3>
                 <a href="{{ route('organizations.show', $application->organization) }}" class="mt-3 flex items-center gap-3 rounded-lg border border-zinc-100 p-3 transition hover:border-accent-300 dark:border-zinc-800 dark:hover:border-accent-700">
                     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-600 dark:bg-accent-500/10 dark:text-accent-400">
-                        <x-dynamic-component :component="'heroicon-o-'.$application->organization->type->icon()" class="h-4.5 w-4.5" />
+                        <x-dynamic-component :component="'heroicon-o-'.$application->organization->type->icon()" class="w-4 h-4" />
                     </div>
                     <div class="min-w-0">
                         <p class="truncate text-sm font-medium text-zinc-900 dark:text-zinc-100">{{ $application->organization->name }}</p>

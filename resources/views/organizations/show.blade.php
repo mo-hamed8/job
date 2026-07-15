@@ -25,27 +25,27 @@
 
                 <dl class="mt-5 space-y-3 text-sm">
                     <div class="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
-                        <x-heroicon-o-map-pin class="h-4.5 w-4.5 shrink-0 text-zinc-400" />
+                        <x-heroicon-o-map-pin class="w-4 h-4 shrink-0 text-zinc-400" />
                         <span>{{ $organization->city ?: 'لم تحدد المدينة' }}</span>
                     </div>
 
                     @if ($organization->website)
                         <div class="flex items-center gap-2">
-                            <x-heroicon-o-globe-alt class="h-4.5 w-4.5 shrink-0 text-zinc-400" />
+                            <x-heroicon-o-globe-alt class="w-4 h-4 shrink-0 text-zinc-400" />
                             <a href="{{ $organization->website }}" target="_blank" rel="noopener" class="truncate text-accent-600 hover:underline dark:text-accent-400">{{ $organization->website }}</a>
                         </div>
                     @endif
 
                     @if ($organization->careers_url)
                         <div class="flex items-center gap-2">
-                            <x-heroicon-o-briefcase class="h-4.5 w-4.5 shrink-0 text-zinc-400" />
+                            <x-heroicon-o-briefcase class="w-4 h-4 shrink-0 text-zinc-400" />
                             <a href="{{ $organization->careers_url }}" target="_blank" rel="noopener" class="truncate text-accent-600 hover:underline dark:text-accent-400">صفحة التوظيف</a>
                         </div>
                     @endif
 
                     @if ($organization->linkedin_url)
                         <div class="flex items-center gap-2">
-                            <x-heroicon-o-link class="h-4.5 w-4.5 shrink-0 text-zinc-400" />
+                            <x-heroicon-o-link class="w-4 h-4 shrink-0 text-zinc-400" />
                             <a href="{{ $organization->linkedin_url }}" target="_blank" rel="noopener" class="truncate text-accent-600 hover:underline dark:text-accent-400">LinkedIn</a>
                         </div>
                     @endif

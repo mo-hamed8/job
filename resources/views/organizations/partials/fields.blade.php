@@ -105,7 +105,7 @@
                         </select>
                     </div>
                     <button type="button" x-on:click="remove(index)" class="shrink-0 rounded-lg p-2.5 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/10 dark:hover:text-rose-400">
-                        <x-heroicon-o-trash class="h-4.5 w-4.5" />
+                        <x-heroicon-o-trash class="w-4 h-4" />
                         <span class="sr-only">حذف البريد</span>
                     </button>
                 </div>
