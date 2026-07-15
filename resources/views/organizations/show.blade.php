@@ -43,6 +43,13 @@
                         </div>
                     @endif
 
+                    <div class="flex items-center gap-2 text-zinc-600 dark:text-zinc-400">
+                        <x-heroicon-o-clock class="w-4 h-4 shrink-0 text-zinc-400" />
+                        <span title="{{ $organization->last_careers_check_at?->translatedFormat('d M Y - h:i A') }}">
+                            آخر اطلاع: {{ $organization->last_careers_check_at?->diffForHumans() ?? 'لم يتم الاطلاع بعد' }}
+                        </span>
+                    </div>
+
                     @if ($organization->linkedin_url)
                         <div class="flex items-center gap-2">
                             <x-heroicon-o-link class="w-4 h-4 shrink-0 text-zinc-400" />
@@ -57,7 +64,18 @@
                     </div>
                 @endif
 
-                <div class="mt-6 flex gap-2 border-t border-zinc-100 pt-5 dark:border-zinc-800">
+                @if ($organization->careers_url)
+                    <form method="POST" action="{{ route('organizations.careers-check', $organization) }}" class="mt-6 border-t border-zinc-100 pt-5 dark:border-zinc-800">
+                        @csrf
+                        @method('PATCH')
+                        <x-secondary-button type="submit" class="w-full">
+                            <x-heroicon-o-check-circle class="h-4 w-4" />
+                            تسجيل الاطلاع على صفحة التوظيف
+                        </x-secondary-button>
+                    </form>
+                @endif
+
+                <div class="{{ $organization->careers_url ? 'mt-3' : 'mt-6 border-t border-zinc-100 pt-5 dark:border-zinc-800' }} flex gap-2">
                     <a href="{{ route('organizations.edit', $organization) }}" class="flex-1">
                         <x-secondary-button type="button" class="w-full">
                             <x-heroicon-o-pencil-square class="h-4 w-4" />

@@ -15,6 +15,17 @@ class OrganizationController extends Controller
 {
     public function index(Request $request): View
     {
+        $careersThresholds = [
+            'week' => now()->subWeek(),
+            'two_weeks' => now()->subWeeks(2),
+            'month' => now()->subMonth(),
+            'three_months' => now()->subMonths(3),
+            'six_months' => now()->subMonths(6),
+            'year' => now()->subYear(),
+        ];
+
+        $sort = $request->string('sort', 'name')->value();
+
         $organizations = Organization::query()
             ->withCount(['applications', 'emails'])
             ->when($request->filled('search'), function ($query) use ($request) {
@@ -23,11 +34,35 @@ class OrganizationController extends Controller
             ->when($request->filled('type'), function ($query) use ($request) {
                 $query->where('type', $request->string('type'));
             })
-            ->orderBy(
-                in_array($request->string('sort')->value(), ['name', 'city', 'type', 'created_at'])
-                    ? $request->string('sort')->value()
-                    : 'name',
-                $request->string('direction')->value() === 'desc' ? 'desc' : 'asc'
+            ->when($request->filled('careers_status'), function ($query) use ($request, $careersThresholds) {
+                $status = $request->string('careers_status')->value();
+
+                if ($status === 'never') {
+                    $query->whereNull('last_careers_check_at');
+                } elseif (isset($careersThresholds[$status])) {
+                    $query->where(function ($query) use ($careersThresholds, $status) {
+                        $query->whereNull('last_careers_check_at')
+                            ->orWhere('last_careers_check_at', '<', $careersThresholds[$status]);
+                    });
+                }
+            })
+            ->when(
+                in_array($sort, ['careers_oldest', 'careers_newest']),
+                function ($query) use ($sort) {
+                    if ($sort === 'careers_oldest') {
+                        $query->orderByRaw('last_careers_check_at IS NOT NULL')
+                            ->orderBy('last_careers_check_at', 'asc');
+                    } else {
+                        $query->orderByRaw('last_careers_check_at IS NULL')
+                            ->orderBy('last_careers_check_at', 'desc');
+                    }
+                },
+                function ($query) use ($request, $sort) {
+                    $query->orderBy(
+                        in_array($sort, ['name', 'city', 'type', 'created_at']) ? $sort : 'name',
+                        $request->string('direction')->value() === 'desc' ? 'desc' : 'asc'
+                    );
+                }
             )
             ->paginate(10)
             ->withQueryString();
@@ -35,7 +70,23 @@ class OrganizationController extends Controller
         return view('organizations.index', [
             'organizations' => $organizations,
             'types' => OrganizationType::options(),
+            'careersNeverCheckedCount' => Organization::whereNull('last_careers_check_at')->count(),
+            'careersOverMonthCount' => Organization::where(function ($query) use ($careersThresholds) {
+                $query->whereNull('last_careers_check_at')
+                    ->orWhere('last_careers_check_at', '<', $careersThresholds['month']);
+            })->count(),
+            'careersOverThreeMonthsCount' => Organization::where(function ($query) use ($careersThresholds) {
+                $query->whereNull('last_careers_check_at')
+                    ->orWhere('last_careers_check_at', '<', $careersThresholds['three_months']);
+            })->count(),
         ]);
+    }
+
+    public function markCareersChecked(Organization $organization): RedirectResponse
+    {
+        $organization->forceFill(['last_careers_check_at' => now()])->save();
+
+        return back()->with('success', 'تم تسجيل الاطلاع على صفحة التوظيف.');
     }
 
     public function create(): View

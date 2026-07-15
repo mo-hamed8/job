@@ -14,6 +14,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/organizations/import', [OrganizationImportController::class, 'create'])->name('organizations.import');
     Route::post('/organizations/import', [OrganizationImportController::class, 'store'])->name('organizations.import.store');
+    Route::patch('/organizations/{organization}/careers-check', [OrganizationController::class, 'markCareersChecked'])->name('organizations.careers-check');
     Route::resource('organizations', OrganizationController::class);
     Route::resource('applications', ApplicationController::class);
 });

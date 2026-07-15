@@ -48,6 +48,8 @@ class ApplicationController extends Controller
     {
         $application = Application::create($request->validated());
 
+        Organization::whereKey($application->organization_id)->update(['last_careers_check_at' => now()]);
+
         return redirect()
             ->route('applications.show', $application)
             ->with('success', 'تمت إضافة التقديم بنجاح.');

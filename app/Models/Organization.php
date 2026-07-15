@@ -25,6 +25,7 @@ class Organization extends Model
     {
         return [
             'type' => OrganizationType::class,
+            'last_careers_check_at' => 'datetime',
         ];
     }
 
@@ -36,5 +37,15 @@ class Organization extends Model
     public function applications(): HasMany
     {
         return $this->hasMany(Application::class);
+    }
+
+    public function careersCheckBadgeColor(): string
+    {
+        return match (true) {
+            is_null($this->last_careers_check_at) => 'rose',
+            $this->last_careers_check_at->lt(now()->subMonths(3)) => 'rose',
+            $this->last_careers_check_at->lt(now()->subMonth()) => 'amber',
+            default => 'emerald',
+        };
     }
 }
